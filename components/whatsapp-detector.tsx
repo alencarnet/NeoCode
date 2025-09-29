@@ -36,21 +36,21 @@ interface WhatsAppDetectorProps {
   onUpdateContact: (id: string, updates: Partial<ContactData>) => void
 }
 
-// Enhanced WhatsApp detection patterns
+// Fixed regex patterns - replaced $$ with $$ and $$
 const WHATSAPP_PATTERNS = [
   // Direct WhatsApp mentions
-  /(?:whatsapp|wpp|zap)[\s:]*(?:\+55\s?)?(?:$$?[1-9]{2}$$?\s?)?(?:9\s?)?[0-9]{4}[-\s]?[0-9]{4}/gi,
+  /(?:whatsapp|wpp|zap)[\s:]*(?:\+55\s?)?[1-9]{2}\s?(?:9\s?)?[0-9]{4}[-\s]?[0-9]{4}/gi,
   // WhatsApp links
   /(?:wa\.me|api\.whatsapp\.com)\/(?:\+?55)?([1-9]{2}9?[0-9]{8})/gi,
   // Phone numbers with WhatsApp indicators
-  /(?:cel|celular|móvel|mobile)[\s:]*(?:\+55\s?)?(?:$$?[1-9]{2}$$?\s?)?(?:9\s?)?[0-9]{4}[-\s]?[0-9]{4}/gi,
+  /(?:cel|celular|móvel|mobile)[\s:]*(?:\+55\s?)?[1-9]{2}\s?9[0-9]{4}[-\s]?[0-9]{4}/gi,
 ]
 
 const PHONE_PATTERNS = [
   // Brazilian mobile numbers (starting with 9)
-  /(?:\+55\s?)?(?:$$?[1-9]{2}$$?\s?)?9[0-9]{4}[-\s]?[0-9]{4}/g,
+  /(?:\+55\s?)?[1-9]{2}\s?9[0-9]{4}[-\s]?[0-9]{4}/g,
   // General phone patterns
-  /(?:\+55\s?)?(?:$$?[1-9]{2}$$?\s?)?[0-9]{4,5}[-\s]?[0-9]{4}/g,
+  /(?:\+55\s?)?[1-9]{2}\s?[0-9]{4,5}[-\s]?[0-9]{4}/g,
 ]
 
 function detectWhatsAppFromText(text: string): { numbers: string[]; confidence: number } {
